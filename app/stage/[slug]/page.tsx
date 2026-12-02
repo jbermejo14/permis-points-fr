@@ -6,6 +6,8 @@ import { Award, Clock, MapPin, CheckCircle2, ShieldCheck, HelpCircle, ArrowRight
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
 import { StageCtaCard } from '@/components/StageCtaCard';
+import { ReseauLiens } from '@/components/ReseauLiens';
+import { stageReseauKey } from '@/lib/reseau';
 import { getDepartements, getDepartementBySlug } from '@/lib/permis';
 import { buildMetadata, stageSeo } from '@/lib/seo';
 import { getDepartementLocative } from '@/lib/departement-articles';
@@ -155,6 +157,8 @@ export default async function DepartementStagePage({ params }: PageProps) {
           </div>
         </div>
       </div>
+
+      <ReseauLiens cle={stageReseauKey(slug)} />
 
       {/* AUTRES DÉPARTEMENTS DANS LA RÉGION */}
       {sameRegion.length > 0 && (
