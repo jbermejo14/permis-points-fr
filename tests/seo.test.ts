@@ -5,6 +5,7 @@ import { join, relative, sep } from 'node:path';
 import {
   DESCRIPTION_MAX_LENGTH,
   DESCRIPTION_MIN_LENGTH,
+  LEGAL_PAGES_SEO,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_PATH,
   OG_IMAGE_WIDTH,
@@ -62,10 +63,14 @@ describe('SEO : titres et descriptions de toutes les pages générées', () => {
     assert.strictEqual(new Set(pages.map((p) => p.path)).size, pages.length, 'chemins uniques');
   });
 
-  it('coïncide avec les routes du sitemap', () => {
+  it('coïncide avec les routes indexables du sitemap (hors pages légales noindex)', () => {
+    const legalUrls = new Set(Object.values(LEGAL_PAGES_SEO).map((p) => absoluteUrl(p.path)));
     const fromSitemap = sitemap().map((entry) => entry.url).sort();
-    const fromSeo = pages.map((p) => absoluteUrl(p.path)).sort();
+    const fromSeo = pages.map((p) => absoluteUrl(p.path)).filter((url) => !legalUrls.has(url)).sort();
     assert.deepStrictEqual(fromSeo, fromSitemap);
+    for (const legalUrl of legalUrls) {
+      assert.ok(!fromSitemap.includes(legalUrl), `${legalUrl} ne doit pas figurer dans le sitemap`);
+    }
   });
 
   it('chaque dossier de pages de app/ a ses entrées SEO', () => {

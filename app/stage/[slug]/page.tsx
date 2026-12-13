@@ -74,7 +74,7 @@ export default async function DepartementStagePage({ params }: PageProps) {
       </section>
 
       {/* CALL TO ACTION STAGE RÉSERVATION */}
-      <StageCtaCard departement={dept} urgencyLevel="normal" />
+      <StageCtaCard departement={dept} urgencyLevel="normal" onDepartmentPage />
 
       {/* STATISTIQUES & INFOS LOCALES */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -112,6 +112,58 @@ export default async function DepartementStagePage({ params }: PageProps) {
       </div>
 
       <AdSlot id={`stage-${slug}-middle`} label="Publicité" />
+
+      {/* VILLES D'ACCUEIL & RÉCUPÉRATION AUTOMATIQUE */}
+      <section id="conditions-stage" className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="card space-y-3">
+          <h2 className="text-lg font-bold text-fg">
+            Villes de formation {getDepartementLocative(dept.code)} ({dept.code})
+          </h2>
+          <p className="text-xs sm:text-sm text-secondary leading-relaxed">
+            Les centres agréés par {dept.prefecture} organisent des sessions hebdomadaires autour de{' '}
+            <strong className="text-fg">{dept.chefLieu}</strong> et dans les principales communes du département :
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {dept.villesPrincipales.map((ville) => (
+              <span
+                key={ville}
+                className="px-2.5 py-1 rounded-lg border border-line bg-elevated text-xs font-semibold text-fg"
+              >
+                {ville}
+              </span>
+            ))}
+          </div>
+          <p className="text-xs text-secondary pt-1">
+            Pour localiser les zones de contrôle routier à proximité, consultez la{' '}
+            <a href={`/fr/radars/departement/${dept.code}`} className="text-accent font-semibold underline">
+              carte des radars {getDepartementLocative(dept.code)} ({dept.code}) →
+            </a>
+          </p>
+        </div>
+
+        <div className="card space-y-3">
+          <h2 className="text-lg font-bold text-fg">
+            Stage volontaire (+4 points) ou récupération automatique ?
+          </h2>
+          <ul className="space-y-2 text-xs sm:text-sm text-secondary">
+            <li>
+              <strong className="text-fg">6 mois :</strong> récupération automatique pour une infraction à 1 point (petit excès de vitesse &lt; 20 km/h, ligne blanche…).
+            </li>
+            <li>
+              <strong className="text-fg">2 ans :</strong> récupération totale si aucune nouvelle infraction (contraventions 1re, 2e et 3e classe).
+            </li>
+            <li>
+              <strong className="text-fg">3 ans :</strong> délai pour les contraventions de 4e classe (téléphone, feu rouge, ceinture) ou délits.
+            </li>
+            <li>
+              <strong className="text-fg">Stage volontaire (14 h) :</strong> crédite jusqu&apos;à <strong>+4 points dès le lendemain</strong> (dans la limite de 12 points, 1 stage par an).{' '}
+              <Link href="/infractions" className="text-accent font-semibold underline">
+                Voir le barème des infractions →
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       {/* DÉROULEMENT DU STAGE DANS CE DÉPARTEMENT */}
       <div className="card space-y-4">

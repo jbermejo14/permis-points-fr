@@ -6,14 +6,34 @@ import { Departement } from '@/lib/permis';
 interface StageCtaCardProps {
   departement?: Departement;
   urgencyLevel?: 'normal' | 'critique' | 'invalide';
+  onDepartmentPage?: boolean;
 }
 
-export function StageCtaCard({ departement, urgencyLevel = 'normal' }: StageCtaCardProps) {
+const STAGE_AFFILIATE_URL = process.env.NEXT_PUBLIC_STAGE_AFFILIATE_URL?.trim() ?? '';
+
+export function StageCtaCard({
+  departement,
+  urgencyLevel = 'normal',
+  onDepartmentPage = false,
+}: StageCtaCardProps) {
   const deptNom = departement ? `${departement.code} - ${departement.nom}` : 'dans votre département';
   const prix = departement ? departement.prixMoyenStage : 185;
   const centres = departement ? departement.nbCentresEstimes : 24;
 
   const isUrgent = urgencyLevel === 'critique' || urgencyLevel === 'invalide';
+  const hasPartnerUrl = STAGE_AFFILIATE_URL.length > 0;
+  const ctaHref = hasPartnerUrl
+    ? STAGE_AFFILIATE_URL
+    : onDepartmentPage
+      ? '#conditions-stage'
+      : departement
+        ? `/stage/${departement.slug}`
+        : '#stages';
+  const ctaLabel = hasPartnerUrl
+    ? `Réserver une session ${departement ? `(${departement.code})` : ''}`
+    : onDepartmentPage
+      ? `Villes & conditions ${departement ? `(${departement.code})` : ''}`
+      : `Voir les stages ${departement ? `(${departement.code})` : ''}`;
 
   return (
     <div
@@ -69,23 +89,35 @@ export function StageCtaCard({ departement, urgencyLevel = 'normal' }: StageCtaC
         </div>
 
         <div className="flex flex-col items-center sm:items-end justify-center shrink-0 space-y-2">
-          <a
-            href={
-              departement
-                ? `https://ododex.com/fr/permis-points/stage/${departement.slug}`
-                : '#stages'
-            }
-            className={`w-full sm:w-auto px-6 py-3 rounded-xl text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 ${
-              isUrgent
-                ? 'bg-negative hover:bg-negative/90 hover:scale-[1.02]'
-                : 'bg-accent hover:bg-accent-hover hover:scale-[1.02]'
-            }`}
-          >
-            <span>Réserver une session {departement ? `(${departement.code})` : ''}</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+          {hasPartnerUrl ? (
+            <a
+              href={ctaHref}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              className={`w-full sm:w-auto px-6 py-3 rounded-xl text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 ${
+                isUrgent
+                  ? 'bg-negative hover:bg-negative/90 hover:scale-[1.02]'
+                  : 'bg-accent hover:bg-accent-hover hover:scale-[1.02]'
+              }`}
+            >
+              <span>{ctaLabel}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          ) : (
+            <Link
+              href={ctaHref}
+              className={`w-full sm:w-auto px-6 py-3 rounded-xl text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 ${
+                isUrgent
+                  ? 'bg-negative hover:bg-negative/90 hover:scale-[1.02]'
+                  : 'bg-accent hover:bg-accent-hover hover:scale-[1.02]'
+              }`}
+            >
+              <span>{ctaLabel}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          )}
           <span className="text-[11px] text-muted text-center sm:text-right">
-            Paiement 100% sécurisé · Attestation remise en fin de stage
+            Transmission préfecture incluse · Attestation remise en fin de stage
           </span>
         </div>
       </div>

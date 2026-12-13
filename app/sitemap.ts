@@ -4,12 +4,14 @@ import { absoluteUrl } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
+const SITEMAP_LAST_MODIFIED = new Date('2026-12-06T00:00:00Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const infractions = getInfractions();
   const departements = getDepartements();
   const guides = getGuides();
 
-  const now = new Date();
+  const now = SITEMAP_LAST_MODIFIED;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -23,24 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.9,
-    },
-    {
-      url: absoluteUrl('/mentions-legales'),
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.2,
-    },
-    {
-      url: absoluteUrl('/confidentialite'),
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.2,
-    },
-    {
-      url: absoluteUrl('/cookies'),
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.2,
     },
   ];
 

@@ -71,6 +71,9 @@ export default function HomePage() {
         <p className="text-base sm:text-lg text-secondary leading-relaxed">
           Calculez instantanément votre nouveau solde de points, le montant des amendes (minorée, forfaitaire, majorée) et trouvez un stage agréé en préfecture (+4 points) pour sauver votre permis de conduire.
         </p>
+        <p className="text-xs text-muted">
+          Dernière mise à jour réglementaire : décembre 2026 (Code de la route).
+        </p>
 
         <div className="flex flex-wrap justify-center gap-4 pt-2 text-xs text-muted">
           <span className="flex items-center gap-1">
